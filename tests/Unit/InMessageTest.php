@@ -6,12 +6,13 @@ use Illuminate\Support\Str;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Consilience\Laravel\MessageFlow\Tests\TestCase;
 use Consilience\Laravel\MessageFlow\Models\MessageFlowIn;
+use PHPUnit\Framework\Attributes\Test;
 
 class InMessageTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function an_in_message_can_be_created_with_uuid()
     {
         $uuid = Str::uuid()->toString();
@@ -25,7 +26,7 @@ class InMessageTest extends TestCase
         $this->assertSame(MessageFlowIn::STATUS_NEW, $messageFlowIn->status);
     }
 
-    /** @test */
+    #[Test]
     public function an_in_message_stores_payload_correctly()
     {
         $uuid = Str::uuid()->toString();
@@ -41,7 +42,7 @@ class InMessageTest extends TestCase
         $this->assertSame($payload, $messageFlowIn->payload);
     }
 
-    /** @test */
+    #[Test]
     public function an_in_message_can_be_marked_as_complete()
     {
         $uuid = Str::uuid()->toString();
@@ -59,7 +60,7 @@ class InMessageTest extends TestCase
         $this->assertSame(MessageFlowIn::STATUS_COMPLETE, $messageFlowIn->status);
     }
 
-    /** @test */
+    #[Test]
     public function an_in_message_can_be_marked_as_failed()
     {
         $uuid = Str::uuid()->toString();
@@ -77,7 +78,7 @@ class InMessageTest extends TestCase
         $this->assertSame(MessageFlowIn::STATUS_FAILED, $messageFlowIn->status);
     }
 
-    /** @test */
+    #[Test]
     public function an_in_message_can_retrieve_payload_path()
     {
         $uuid = Str::uuid()->toString();
@@ -101,7 +102,7 @@ class InMessageTest extends TestCase
         $this->assertSame('default', $messageFlowIn->getPayloadPath('nonexistent', 'default'));
     }
 
-    /** @test */
+    #[Test]
     public function an_in_message_can_set_json_payload()
     {
         $uuid = Str::uuid()->toString();
