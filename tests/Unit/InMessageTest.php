@@ -19,6 +19,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = MessageFlowIn::create([
             'uuid' => $uuid,
+            'name' => 'test',
             'payload' => ['data' => 'test'],
         ]);
 
@@ -34,6 +35,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = MessageFlowIn::create([
             'uuid' => $uuid,
+            'name' => 'test',
             'payload' => $payload,
         ]);
 
@@ -49,6 +51,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = MessageFlowIn::create([
             'uuid' => $uuid,
+            'name' => 'test',
             'payload' => ['data' => 'test'],
         ]);
 
@@ -67,6 +70,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = MessageFlowIn::create([
             'uuid' => $uuid,
+            'name' => 'test',
             'payload' => ['data' => 'test'],
         ]);
 
@@ -92,6 +96,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = MessageFlowIn::create([
             'uuid' => $uuid,
+            'name' => 'test',
             'payload' => $payload,
         ]);
 
@@ -110,6 +115,7 @@ class InMessageTest extends TestCase
 
         $messageFlowIn = new MessageFlowIn();
         $messageFlowIn->uuid = $uuid;
+        $messageFlowIn->name = 'test';
         $messageFlowIn->json_payload = $jsonPayload;
         $messageFlowIn->save();
 

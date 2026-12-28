@@ -2,6 +2,7 @@
 
 namespace Consilience\Laravel\MessageFlow\Tests\Unit;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Consilience\Laravel\MessageFlow\Tests\TestCase;
 use Consilience\Laravel\MessageFlow\Models\MessageFlowOut;
@@ -14,6 +15,10 @@ class OutMessageScopesTest extends TestCase
     #[Test]
     public function scope_to_send_returns_new_and_failed_messages()
     {
+        // No outbound pipeline, so the new message keeps its status.
+
+        Config::set('message-flow.out.routing-pipeline', []);
+
         // Create messages with different statuses
         $newMessage = MessageFlowOut::create([
             'name' => 'test',
