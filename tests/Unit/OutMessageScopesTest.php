@@ -2,17 +2,23 @@
 
 namespace Consilience\Laravel\MessageFlow\Tests\Unit;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Consilience\Laravel\MessageFlow\Tests\TestCase;
 use Consilience\Laravel\MessageFlow\Models\MessageFlowOut;
+use PHPUnit\Framework\Attributes\Test;
 
 class OutMessageScopesTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function scope_to_send_returns_new_and_failed_messages()
     {
+        // No outbound pipeline, so the new message keeps its status.
+
+        Config::set('message-flow.out.routing-pipeline', []);
+
         // Create messages with different statuses
         $newMessage = MessageFlowOut::create([
             'name' => 'test',
@@ -44,7 +50,7 @@ class OutMessageScopesTest extends TestCase
         $this->assertFalse($messagesToSend->contains($completeMessage));
     }
 
-    /** @test */
+    #[Test]
     public function scope_is_queued_returns_only_queued_messages()
     {
         // Create messages with different statuses
@@ -72,7 +78,7 @@ class OutMessageScopesTest extends TestCase
         $this->assertFalse($queuedMessages->contains($newMessage));
     }
 
-    /** @test */
+    #[Test]
     public function is_sent_returns_true_for_queued_and_complete()
     {
         $queuedMessage = MessageFlowOut::create([
@@ -97,7 +103,7 @@ class OutMessageScopesTest extends TestCase
         $this->assertFalse($failedMessage->isSent());
     }
 
-    /** @test */
+    #[Test]
     public function is_new_returns_true_for_new_messages()
     {
         $newMessage = MessageFlowOut::create([
@@ -112,7 +118,7 @@ class OutMessageScopesTest extends TestCase
         $this->assertFalse($queuedMessage->isNew());
     }
 
-    /** @test */
+    #[Test]
     public function get_json_payload_attribute_returns_json_string()
     {
         $payload = ['foo' => 'bar', 'nested' => ['key' => 'value']];
@@ -127,7 +133,7 @@ class OutMessageScopesTest extends TestCase
         $this->assertSame($payload, json_decode($jsonPayload, true));
     }
 
-    /** @test */
+    #[Test]
     public function default_values_are_set_correctly()
     {
         $message = MessageFlowOut::create([]);

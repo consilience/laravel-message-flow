@@ -8,12 +8,13 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Consilience\Laravel\MessageFlow\Tests\TestCase;
 use Consilience\Laravel\MessageFlow\Models\MessageFlowOut;
 use Consilience\Laravel\MessageFlow\Pipes\RouteFromConfig;
+use PHPUnit\Framework\Attributes\Test;
 
 class OutMessageCreateTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function an_out_message_gets_a_uuid()
     {
         // No outbound pipeline, so the message goes nowhere.
@@ -44,7 +45,7 @@ class OutMessageCreateTest extends TestCase
         $this->assertNull($messageFlowOut->queue_name);
     }
 
-    /** @test */
+    #[Test]
     public function an_out_message_routes_from_config()
     {
         Config::set('message-flow.out.routing-pipeline', [RouteFromConfig::class]);

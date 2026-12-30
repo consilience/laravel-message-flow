@@ -10,12 +10,13 @@ use Consilience\Laravel\MessageFlow\Jobs\RoutingPipeline;
 use Consilience\Laravel\MessageFlow\Models\MessageFlowOut;
 use Consilience\Laravel\MessageFlow\Pipes\LogStartRoutingPipeline;
 use Consilience\Laravel\MessageFlow\Pipes\LogFinishRoutingPipeline;
+use PHPUnit\Framework\Attributes\Test;
 
 class RoutingPipelineTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function nothing_is_logged_for_empty_pipeline()
     {
         // Setup.
@@ -42,7 +43,7 @@ class RoutingPipelineTest extends TestCase
         Log::shouldNotHaveReceived('debug');
     }
 
-    /** @test */
+    #[Test]
     public function log_start_end_pipeline()
     {
         Log::spy();
