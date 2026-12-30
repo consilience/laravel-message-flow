@@ -183,7 +183,7 @@ see [Two-Way Communication](#two-way-communication) below.
 ## Requirements
 
 - PHP `8.4` or higher
-- Laravel `10`, `11` or `12`
+- Laravel `10`, `11`, `12` or `13`
 
 ## Install Using Composer
 
